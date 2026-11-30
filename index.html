@@ -5,7 +5,9 @@
 <style>
 :root{--bg:#f3f3f3;--line:#d6d6d6;--ink:#252423;--muted:#5f5f5f;--fc:#13239e;--ft:#11552f;--fr:#a3333d;--empty:#252423}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,Roboto,sans-serif}[hidden]{display:none!important}
-#loginView{min-height:100vh;display:grid;place-items:center;padding:16px}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}#loginView,#appView{flex:1 0 auto}
+#loginView{display:grid;place-items:center;padding:16px}
+.credit{margin:auto 0 0;padding:10px 16px 14px;text-align:center;font-size:12px;color:var(--muted);letter-spacing:.02em}
 .box{width:100%;max-width:360px;background:#fff;border:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.08);padding:28px 26px}
 .box h1{margin:0 0 4px;font-weight:400;font-size:24px;text-align:center}.box p{margin:0 0 22px;text-align:center;color:var(--muted);font-size:14px}
 .box label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}.box input{width:100%;padding:10px 12px;font-size:16px;border:1px solid var(--line);font-family:inherit}
@@ -90,6 +92,7 @@ main{max-width:820px;margin:0 auto;padding:16px}.search{display:flex;gap:8px;mar
   </form><form class="search" id="searchForm"><input id="q" placeholder="Nomor VIN (17 karakter)" maxlength="17" autocomplete="off"><button class="btn" id="searchBtn">Cek</button></form>
     <p class="hint" id="hint">Masukkan nomor VIN 17 karakter.</p><div class="dataper" id="dataPer"></div><div id="out"></div></main>
 </section>
+<footer class="credit">Maintained by WCL AHM</footer>
 <script>
 // ====== GANTI dengan Web app URL dari Apps Script (Deploy → Manage deployments), harus berakhiran /exec ======
 const API_URL = 'https://script.google.com/macros/s/AKfycbxlDNEW1C3bvfWVjhzyr5kdaQN0miq0NOZZxo1lVqiIDh41_UnBTB0mWbD-fGm_i4j7/exec';
