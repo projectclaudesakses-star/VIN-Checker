@@ -41,7 +41,7 @@ main{max-width:820px;margin:0 auto;padding:16px}.search{display:flex;gap:8px;mar
 .mark{margin-top:6px;padding:8px 10px;background:#fbeaec;border:1px solid #e7b4ba;border-left:5px solid var(--fr);color:var(--fr);text-align:center;font-size:14px;line-height:1.35}.mark b{display:block;font-size:15px}
 .mark.back{background:#e6f2ea;border-color:#b5d6c1;border-left-color:var(--ft);color:var(--ft)}
 .mark.lcr{background:#fff4e0;border-color:#f0d08a;border-left-color:#c27c0e;color:#7a4f00}
-.mark.lcr .svc{display:inline-grid;grid-template-columns:auto auto;column-gap:6px;row-gap:1px;text-align:left;margin-top:3px}.mark.lcr .svc b{display:inline;font-size:inherit}
+.mark .svcwrap{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed #e7b4ba}.mark .svc,.mark.lcr .svc{display:inline-grid;grid-template-columns:auto auto;column-gap:6px;row-gap:1px;text-align:left;margin-top:3px}.mark .svc b{display:inline;font-size:inherit}
 @media(max-width:600px){
  .topbar{padding:8px 10px;gap:10px}.clock{font-size:12px;line-height:1.25}.clock .sep{display:none}.clock .t{display:block;font-size:14px;font-weight:600}
  .avatar{width:30px;height:30px;font-size:12px}.who,.topbar a{font-size:12.5px}.timer{font-size:11px}.acts{gap:4px}
@@ -234,7 +234,11 @@ function card(x) {
           : 'Data service terakhir belum tersedia.')
     + '<span style="display:block;margin-top:4px;font-weight:700">Silahkan Hubungi MD!</span></div>';
   const mark = frDone
-    ? (x.cek_marking ? '<div class="mark"><b>⚠ CEK MARKING PADA RANGKA</b>Rangka Belum Terpasang / VIN Belum Kembali<span style="display:block;margin-top:4px;font-weight:700">Silahkan Hubungi Main Dealer!</span></div>'
+    ? (x.cek_marking ? '<div class="mark"><b>⚠ CEK MARKING PADA RANGKA</b>Rangka Belum Terpasang / VIN Belum Kembali'
+        + '<span class="svcwrap">' + (sv ? `Konsumen service terakhir kali di:<br><span class="svc"><span>MD</span><span>: <b>${esc(sv.md)}</b></span>`
+          + `<span>AHASS</span><span>: <b>${esc(sv.ahass)}</b></span><span>Tanggal</span><span>: <b>${esc(sv.tanggal)}</b></span></span>`
+          : 'Data service terakhir belum tersedia.') + '</span>'
+        + '<span style="display:block;margin-top:4px;font-weight:700">Silahkan Hubungi Main Dealer!</span></div>'
                      : '<div class="mark back"><b>✓ Rangka Sudah Terpasang</b>VIN Sudah Kembali</div>')
     : ftDone ? '<div class="mark back"><b>✓ Rangka Sudah Treatment</b></div>'
     : belumLcr;
