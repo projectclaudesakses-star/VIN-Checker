@@ -231,13 +231,13 @@ function card(x) {
   const belumLcr = '<div class="mark lcr"><b>⚠ BELUM DILAKUKAN LCR</b>'
     + (sv ? `Konsumen service terakhir kali di:<br><span class="svc"><span>MD</span><span>: <b>${esc(sv.md)}</b></span>`
           + `<span>AHASS</span><span>: <b>${esc(sv.ahass)}</b></span><span>Tanggal</span><span>: <b>${esc(sv.tanggal)}</b></span></span>`
-          : 'Data service terakhir belum tersedia.')
+          : 'Data service selama 1 tahun terakhir tidak ditemukan.')
     + '<span style="display:block;margin-top:4px;font-weight:700">Silahkan Hubungi MD!</span></div>';
   const mark = frDone
     ? (x.cek_marking ? '<div class="mark"><b>⚠ CEK MARKING PADA RANGKA</b>Rangka Belum Terpasang / VIN Belum Kembali'
         + '<span class="svcwrap">' + (sv ? `Konsumen service terakhir kali di:<br><span class="svc"><span>MD</span><span>: <b>${esc(sv.md)}</b></span>`
           + `<span>AHASS</span><span>: <b>${esc(sv.ahass)}</b></span><span>Tanggal</span><span>: <b>${esc(sv.tanggal)}</b></span></span>`
-          : 'Data service terakhir belum tersedia.') + '</span>'
+          : 'Data service selama 1 tahun terakhir tidak ditemukan.') + '</span>'
         + '<span style="display:block;margin-top:4px;font-weight:700">Silahkan Hubungi Main Dealer!</span></div>'
                      : '<div class="mark back"><b>✓ Rangka Sudah Terpasang</b>VIN Sudah Kembali</div>')
     : ftDone ? '<div class="mark back"><b>✓ Rangka Sudah Treatment</b></div>'
