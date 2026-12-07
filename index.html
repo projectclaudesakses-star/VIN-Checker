@@ -229,6 +229,7 @@ function card(x) {
   //  baru FC atau belum sama sekali → belum dilakukan LCR + Last Service dari tabel sales (oranye)
   const frDone = !!(x.fr && x.fr.done), ftDone = !!(x.ft && x.ft.done), sv = x.servis;
   const belumLcr = '<div class="mark lcr"><b>⚠ BELUM DILAKUKAN LCR</b>'
+    + '<span style="display:block;font-weight:700;margin-bottom:4px">Cek Marking Pada Rangka</span>'
     + (sv ? `Konsumen service terakhir kali di:<br><span class="svc"><span>MD</span><span>: <b>${esc(sv.md)}</b></span>`
           + `<span>AHASS</span><span>: <b>${esc(sv.ahass)}</b></span><span>Tanggal</span><span>: <b>${esc(sv.tanggal)}</b></span></span>`
           : 'Data service selama 1 tahun terakhir tidak ditemukan.')
