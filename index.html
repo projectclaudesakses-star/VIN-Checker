@@ -388,7 +388,8 @@ function gambarMonitor() {
   $('#monTitle').textContent = 'Monitoring Penggunaan · ' + nmMd;
   $('#monSub').textContent = (semua ? 'Semua akun AHASS dan akun MD' : `Hanya akun AHASS milik MD ${d.md} dan akun MD-nya`) + ` · diperbarui ${d.waktu} WIB`;
   const WM = '#a3333d', WN = '#1c2b5a', WG = '#5f6670'; // AHASS merah · MD biru dongker · total abu-abu
-  const kpi = (judul, v, sub, c) => `<div class="kpi" style="--c:${c}"><div class="k">${judul}</div><div class="v" style="color:${c}">${v}</div><div class="s">${sub}</div></div>`;
+  const kpi = (judul, v, sub, c, cv) => `<div class="kpi" style="--c:${c}"><div class="k">${judul}</div><div class="v" style="color:${cv || c}">${v}</div><div class="s">${sub}</div></div>`;
+  const HITAM = '#252423';
   const cari = ($('#monQa') || {}).value || '', cariB = ($('#monQb') || {}).value || '';
   const cocok = (r, q) => !q || (r[0] + ' ' + r[1] + ' ' + r[2]).toLowerCase().indexOf(q.toLowerCase()) >= 0;
   const A = d.ahass.filter((r) => cocok(r, cari)), Bl = d.belum.filter((r) => cocok(r, cariB));
@@ -407,10 +408,10 @@ function gambarMonitor() {
   }
   $('#monBody').innerHTML =
     '<div class="kpis">'
-    + kpi('Akun AHASS aktif', angka(k.akun), 'terdaftar & aktif', WM)
-    + kpi('AHASS sudah memakai', angka(k.pakai), persen(k.pakai, k.akun) + ' dari akun aktif', WM)
-    + kpi('AHASS belum memakai', angka(k.akun - k.pakai), persen(k.akun - k.pakai, k.akun) + ' dari akun aktif', WM)
-    + kpi('Pencarian akun AHASS', angka(k.cariAhass), lbl, WM)
+    + kpi('Akun AHASS aktif', angka(k.akun), 'terdaftar & aktif', WM, HITAM)
+    + kpi('AHASS sudah memakai', angka(k.pakai), persen(k.pakai, k.akun) + ' dari akun aktif', WM, HITAM)
+    + kpi('AHASS belum memakai', angka(k.akun - k.pakai), persen(k.akun - k.pakai, k.akun) + ' dari akun aktif', WM, WM)
+    + kpi('Pencarian akun AHASS', angka(k.cariAhass), lbl, WM, HITAM)
     + kpi('Pencarian akun MD', angka(k.cariMd), lbl, WN)
     + kpi('Total Pencarian (AHASS + MD)', angka(k.cariAhass + k.cariMd), lbl, WG)
     + '</div><div class="card"><h3>Tren pencarian harian</h3><p class="note">Pencarian VIN oleh akun AHASS ' + esc(nmMd) + ', dipecah menurut waktu akses (WIB)</p>'
