@@ -51,6 +51,51 @@ main{max-width:820px;margin:0 auto;padding:16px}.search{display:flex;gap:8px;mar
  .sec{padding:4px;margin-bottom:8px}.bar{font-size:13px;padding:2px 0}.cells{grid-template-columns:1fr .8fr 1.6fr;gap:4px;margin-top:4px}
  .cell{min-height:0;padding:4px 3px 6px}.cell .val{margin-top:2px;font-size:13px}.none .wide::after{font-size:11px}
  .mark{margin-top:4px;padding:5px 8px;font-size:12px}.mark b{font-size:13px}}
+
+.tabs{background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:0}
+.tabs a{padding:11px 22px;font-size:15px;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;cursor:pointer}
+.tabs a.on{color:var(--fc);border-bottom-color:var(--fc);font-weight:600}
+main.mon{max-width:1060px}
+.monmsg{padding:14px;background:#fff;border:1px solid var(--line);color:var(--muted)}
+.mhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin:4px 0 14px}
+.mhead h2{margin:0;font-weight:400;font-size:22px}.mhead .sub{font-size:12px;color:var(--muted);margin-top:3px}
+.chips{display:flex;gap:6px}.chips button{border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.chips button.on{background:var(--fc);border-color:var(--fc);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);padding:10px 12px 12px;border-top:4px solid var(--c,#5b7088)}
+.kpi .k{font-size:12px;color:var(--muted);line-height:1.3;min-height:2.6em}.kpi .v{font-size:26px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:12px;color:var(--muted);margin-top:2px}
+.card{background:#fff;border:1px solid var(--line);padding:14px 16px;margin-bottom:14px}
+.card h3{margin:0 0 2px;font-size:16px;font-weight:600}.card .note{font-size:12px;color:var(--muted);margin:0 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin:6px 0 8px}.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.chartwrap{overflow-x:auto}.chartwrap svg{display:block}
+.grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;align-items:start}
+.tools{display:flex;gap:8px;margin:0 0 8px}.tools input{flex:1;min-width:0;padding:7px 10px;border:1px solid var(--line);font:inherit;font-size:14px}
+.tools .btn{font-size:13px;padding:7px 12px}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+table.t th{text-align:left;font-weight:600;font-size:12px;color:var(--muted);border-bottom:2px solid var(--line);padding:6px 6px;white-space:nowrap}
+table.t td{border-bottom:1px solid #eee;padding:6px 6px;vertical-align:top}
+table.t td.n,table.t th.n{text-align:right}
+table.t td .u{display:block;font-size:11.5px;color:var(--muted)}
+.barin{display:inline-block;height:8px;background:#c9d3f5;vertical-align:middle;margin-left:6px;border-radius:2px}
+.more{display:block;text-align:center;margin-top:8px;font-size:13px;color:var(--fc);text-decoration:underline;cursor:pointer}
+.pill{display:inline-block;font-size:11px;padding:1px 6px;border-radius:9px;background:#fbeaec;color:var(--fr);white-space:nowrap}
+.pill.ok{background:#e6f2ea;color:var(--ft)}
+.cnt{display:inline-block;background:#fbeaec;color:var(--fr);font-size:12px;font-weight:600;padding:1px 8px;border-radius:9px;margin-left:6px;vertical-align:2px}
+@media(max-width:600px){
+ .tabs a{padding:9px 14px;font-size:14px}.mhead h2{font-size:18px}.chips button{font-size:12px;padding:5px 9px}
+ .kpis{grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.kpi{padding:7px 9px 8px}.kpi .k{font-size:11px;min-height:0}.kpi .v{font-size:20px;margin-top:2px}.kpi .s{font-size:11px}
+ .card{padding:10px;margin-bottom:8px}.card h3{font-size:14.5px}.grid2{grid-template-columns:1fr;gap:0}
+ table.t{font-size:12.5px}table.t th,table.t td{padding:5px 4px}.hide-m{display:none}
+}
+
+.mfilters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mfilters select{border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;padding:6px 8px;color:var(--ink);max-width:180px}
+.chead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:6px}
+.chead .btn{font-size:13px;padding:6px 12px;white-space:nowrap}
+table.t tr.klik{cursor:pointer}table.t tr.klik:hover td{background:#f4f6fd}
+table.t td.md{font-size:12px;color:var(--muted);white-space:nowrap}
+.scroll{overflow-x:auto}
 </style></head><body>
 <section id="loginView"><form class="box" id="loginForm">
   <h1>VIN Checker</h1><p>Masuk dengan akun MD Anda</p>
@@ -83,6 +128,7 @@ main{max-width:820px;margin:0 auto;padding:16px}.search{display:flex;gap:8px;mar
   <div class="topbar"><div class="clock" id="clock"></div><div class="divider"></div>
     <div class="user"><div class="avatar" id="avatar" hidden></div><div style="min-width:0"><div class="who" id="who"></div><div class="timer" id="timer"></div></div></div>
     <div class="acts"><a id="pwBtn">Ganti password</a><a id="logoutBtn">Keluar</a></div></div>
+  <nav class="tabs" id="tabs" hidden><a id="tabCek" class="on">Cek VIN</a><a id="tabMon">Monitoring</a></nav>
   <main><form class="box pwbox" id="pwForm" hidden>
     <h1 id="pwTitle">Ganti Password</h1><p id="pwSub">Isi password lama dan password baru</p>
     <label for="po" id="poLbl">PASSWORD LAMA</label><input id="po" type="password" autocomplete="current-password" required>
@@ -92,7 +138,11 @@ main{max-width:820px;margin:0 auto;padding:16px}.search{display:flex;gap:8px;mar
     <div class="btns"><button type="button" class="btn alt" id="pwCancel">Batal</button><button class="btn" id="pwSave">Simpan</button></div>
     <div class="err" id="pwErr" hidden></div>
   </form><form class="search" id="searchForm"><input id="q" placeholder="Nomor VIN (17 karakter)" maxlength="17" autocomplete="off"><button class="btn" id="searchBtn">Cek</button></form>
-    <p class="hint" id="hint">Masukkan nomor VIN 17 karakter.</p><div class="dataper" id="dataPer"></div><div id="out"></div></main>
+    <p class="hint" id="hint">Masukkan nomor VIN 17 karakter.</p><div class="dataper" id="dataPer"></div><div id="out"></div><div id="monView" hidden>
+    <div class="mhead"><div><h2 id="monTitle">Monitoring Penggunaan</h2><div class="sub" id="monSub"></div></div>
+      <div class="mfilters"><select id="monMd" hidden aria-label="Filter MD"><option value="">Semua MD</option></select>
+      <div class="chips" id="monChips"><button data-p="7">7 hari</button><button data-p="30" class="on">30 hari</button><button data-p="all">Sejak awal</button></div></div></div>
+    <div id="monBody"><div class="monmsg">Memuat…</div></div></div></main>
 </section>
 <footer class="credit">Made and Maintained by WCL AHM</footer>
 <script>
@@ -135,6 +185,7 @@ function showApp() {
   $('#avatar').textContent = (k.length > 1 ? k[0][0] + k[1][0] : (k[0] || '?').slice(0, 2)).toUpperCase();
   $('#dataPer').textContent = profile.dataPer ? 'Data per ' + profile.dataPer : '';
   $('#q').focus(); tick();
+  showSearch();
   if (profile.mustChange) wajibGanti();
 }
 function showLogin(pesan, sukses) {
@@ -166,12 +217,14 @@ function showSearch() {
   $('#poLbl').textContent = 'PASSWORD LAMA'; $('#poLbl').hidden = $('#po').hidden = false; $('#pwCancel').hidden = false;
   $('#pwBtn').hidden = false; $('#hint').hidden = false;
   $('#searchForm').hidden = false; $('#dataPer').hidden = false;
+  $('#monView').hidden = true; $('main').classList.remove('mon');
+  $('#tabs').hidden = !profile.mon || !!profile.mustChange; $('#tabCek').classList.add('on'); $('#tabMon').classList.remove('on');
 }
 /** Login pertama dengan password awal dari IAD: wajib membuat password sendiri sebelum bisa cek VIN. */
 function wajibGanti(pesan) {
   profile.mustChange = true; saveSession(token, profile);
   showSearch(); $('#out').innerHTML = '';
-  $('#searchForm').hidden = true; $('#dataPer').hidden = true; $('#hint').hidden = true; $('#pwBtn').hidden = true; $('#pwCancel').hidden = true;
+  $('#searchForm').hidden = true; $('#dataPer').hidden = true; $('#hint').hidden = true; $('#pwBtn').hidden = true; $('#pwCancel').hidden = true; $('#tabs').hidden = true;
   $('#pwTitle').textContent = 'Buat Password Baru';
   $('#pwSub').textContent = 'Ini login pertama Anda. Buat password sendiri sebelum mulai cek VIN.';
   $('#poLbl').textContent = 'PASSWORD AWAL (DARI IAD)';
@@ -180,7 +233,7 @@ function wajibGanti(pesan) {
   if (pesan) { $('#pwErr').hidden = false; $('#pwErr').textContent = pesan; }
 }
 $('#pwBtn').onclick = () => {
-  $('#out').innerHTML = ''; $('#searchForm').hidden = true; $('#dataPer').hidden = true;
+  $('#out').innerHTML = ''; $('#searchForm').hidden = true; $('#dataPer').hidden = true; $('#monView').hidden = true; $('#hint').hidden = true; $('main').classList.remove('mon');
   $('#pwForm').hidden = false; $('#po').focus();
 };
 $('#pwCancel').onclick = () => { showSearch(); $('#q').focus(); };
@@ -192,7 +245,7 @@ $('#pwForm').onsubmit = (e) => {
     btn.disabled = false; btn.textContent = 'Simpan';
     if (r.auth === false) { saveSession(null); return showLogin(r.error); }
     if (!r.ok) return err(r.error);
-    pwAwal = ''; profile.mustChange = false; resetTimer(); showSearch(); $('#out').innerHTML = `<div class="msg ok">${esc(r.message)}</div>`; $('#q').focus();
+    pwAwal = ''; profile.mustChange = false; resetTimer(); showSearch(); if (!profile.mon) cekAksesMonitor(); $('#out').innerHTML = `<div class="msg ok">${esc(r.message)}</div>`; $('#q').focus();
   }).catch(() => { btn.disabled = false; btn.textContent = 'Simpan'; err('Gagal terhubung ke server. Coba lagi.'); });
 };
 $('#toLogin').onclick = () => showLogin();
@@ -216,6 +269,8 @@ $('#loginForm').onsubmit = (e) => {
     if (!r.ok) return showLogin(r.error);
     pwAwal = r.mustChange ? $('#p').value : '';
     $('#p').value = ''; $('#p').type = 'password'; $('#showPw0').checked = false; saveSession(r.token, { nama: r.nama, dataPer: r.dataPer, sesiDetik: r.sesiDetik || 60, mustChange: !!r.mustChange }); resetTimer(); showApp();
+    const un = $('#u').value.trim().toLowerCase();
+    profile.calon = /^md_/.test(un) || un.indexOf('_') < 0; saveSession(token, profile); cekAksesMonitor();
   }).catch(() => { btn.disabled = false; btn.textContent = 'Masuk'; showLogin('Gagal terhubung ke server. Coba lagi.'); });
 };
 $('#logoutBtn').onclick = () => keluar();
@@ -261,5 +316,187 @@ $('#searchForm').onsubmit = (e) => {
     else out.innerHTML = card(d.results[0]);
   }).catch(() => { btn.disabled = false; out.innerHTML = '<div class="msg err">Gagal terhubung ke server. Coba lagi.</div>'; });
 };
+
+// ====== Monitoring (akun md_ = MD sendiri · akun AHM = semua MD) ======
+let monPeriode = '30', monMdPilih = '', monData = null, monSemua = { a: false, b: false };
+const diAplikasi = /; wv\)/.test(navigator.userAgent);
+const angka = (n) => Number(n || 0).toLocaleString('id-ID');
+const persen = (a, b) => (b ? (a / b * 100).toFixed(1).replace('.', ',') : '0') + '%';
+function cekAksesMonitor() {
+  if (!profile.calon || !token) return;
+  api({ action: 'monitor', token, periode: 'cek' }).then((d) => {
+    if (d && d.ok && d.akses) { profile.mon = d.akses; saveSession(token, profile); if (!$('#searchForm').hidden || !$('#monView').hidden) showSearch(); }
+  }).catch(() => {});
+}
+function bukaMonitor() {
+  $('#pwForm').hidden = true; $('#searchForm').hidden = true; $('#hint').hidden = true; $('#dataPer').hidden = true; $('#out').innerHTML = '';
+  $('#monView').hidden = false; $('main').classList.add('mon');
+  $('#tabMon').classList.add('on'); $('#tabCek').classList.remove('on');
+  muatMonitor();
+}
+$('#tabMon').onclick = bukaMonitor;
+$('#tabCek').onclick = () => { showSearch(); $('#q').focus(); };
+$('#monChips').onclick = (e) => {
+  const p = e.target.getAttribute('data-p'); if (!p) return;
+  monPeriode = p; Array.from($('#monChips').children).forEach((b) => b.classList.toggle('on', b === e.target)); muatMonitor();
+};
+$('#monMd').onchange = () => { monMdPilih = $('#monMd').value; muatMonitor(); };
+function pilihMd(md) { monMdPilih = md; $('#monMd').value = md; muatMonitor(); window.scrollTo(0, 0); }
+function muatMonitor() {
+  $('#monBody').innerHTML = '<div class="monmsg">Memuat…</div>';
+  api({ action: 'monitor', token, periode: monPeriode, md: monMdPilih }).then((d) => {
+    if (d.auth === false) { saveSession(null); return showLogin(d.error); }
+    if (d.mustChange) return wajibGanti(d.error);
+    if (!d.ok) { $('#monBody').innerHTML = `<div class="msg err">${esc(d.error)}</div>`; return; }
+    resetTimer(); monData = d; monSemua = { a: false, b: false };
+    const sel = $('#monMd');
+    sel.hidden = d.akses !== 'ahm';
+    if (d.akses === 'ahm' && sel.options.length !== (d.mdList || []).length + 1) {
+      sel.innerHTML = '<option value="">Semua MD</option>' + (d.mdList || []).map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
+      sel.value = monMdPilih;
+    }
+    gambarMonitor();
+  }).catch(() => { $('#monBody').innerHTML = '<div class="msg err">Gagal terhubung ke server. Coba lagi.</div>'; });
+}
+function grafikHarian(rows, w) {
+  const H = 230, L = 40, B = 30, T = 16, n = rows.length || 1, cw = (w - L - 8) / n, kecil = w < 500;
+  const tot = rows.map((r) => r[1] + r[2] + r[3] + r[4]);
+  const kasar = Math.max(4, ...tot) / 4, pk = Math.pow(10, Math.floor(Math.log10(kasar)));
+  const max = [1, 2, 2.5, 5, 10].map((m) => m * pk).find((v) => v >= kasar) * 4;
+  const C = ['#f2a600', '#00b894', '#f47230', '#257de0'];
+  const lblStep = Math.max(1, Math.ceil(n / (kecil ? 5 : 10))), valStep = Math.max(1, Math.ceil(n / (kecil ? 6 : 12)));
+  let g = '';
+  for (let k = 0; k <= 4; k++) { const y = T + (H - T - B) * (1 - k / 4);
+    g += `<line x1="${L}" x2="${w}" y1="${y}" y2="${y}" stroke="#e6e6e6"/><text x="${L - 6}" y="${y + 4}" font-size="11" text-anchor="end" fill="#5f5f5f">${angka(max * k / 4)}</text>`; }
+  let puncak = 0; tot.forEach((v, i) => { if (v > tot[puncak]) puncak = i; });
+  rows.forEach((r, i) => {
+    const bw = Math.max(2, Math.min(28, cw - (cw > 8 ? 3 : 1))), x = L + i * cw + (cw - bw) / 2; let y = H - B;
+    for (let j = 0; j < 4; j++) { const h = (H - T - B) * r[j + 1] / max; y -= h; if (h > 0) g += `<rect x="${x}" y="${y}" width="${bw}" height="${Math.max(0, h - (h > 2 ? 1 : 0))}" fill="${C[j]}" rx="1"/>`; }
+    const akhir = i === n - 1;
+    if (tot[i] && (akhir || i === puncak || (i % valStep === valStep - 1 && n - 1 - i >= 2))) g += `<text x="${x + bw / 2}" y="${y - 4}" font-size="10" text-anchor="middle" fill="#252423">${angka(tot[i])}</text>`;
+    if (akhir || (i % lblStep === 0 && n - 1 - i >= lblStep / 2)) { const p = r[0].split('-');
+      g += `<text x="${akhir ? x + bw : x + bw / 2}" y="${H - B + 16}" font-size="11" text-anchor="${akhir ? 'end' : 'middle'}" fill="#5f5f5f">${+p[2]} ${BLN[+p[1] - 1]}</text>`; }
+  });
+  return `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" role="img" aria-label="Tren pencarian harian">${g}</svg>`;
+}
+function gambarMonitor() {
+  const d = monData; if (!d) return; const k = d.kpi, total = k.masuk + k.tidak, semua = !d.md;
+  const lbl = { 7: '7 hari terakhir', 30: '30 hari terakhir', all: 'sejak awal' }[d.periode];
+  const nmMd = semua ? 'Semua MD' : 'MD ' + d.md;
+  $('#monTitle').textContent = 'Monitoring Penggunaan · ' + nmMd;
+  $('#monSub').textContent = (semua ? 'Semua akun AHASS dan akun MD' : `Hanya akun AHASS milik MD ${d.md} dan akun MD-nya`) + ` · diperbarui ${d.waktu} WIB`;
+  const kpi = (judul, v, sub, c) => `<div class="kpi" style="--c:${c}"><div class="k">${judul}</div><div class="v">${v}</div><div class="s">${sub}</div></div>`;
+  const cari = ($('#monQa') || {}).value || '', cariB = ($('#monQb') || {}).value || '';
+  const cocok = (r, q) => !q || (r[0] + ' ' + r[1] + ' ' + r[2]).toLowerCase().indexOf(q.toLowerCase()) >= 0;
+  const A = d.ahass.filter((r) => cocok(r, cari)), Bl = d.belum.filter((r) => cocok(r, cariB));
+  const maxC = Math.max(1, ...d.ahass.map((r) => r[3]));
+  const nA = monSemua.a || cari ? A.length : Math.min(10, A.length), nB = monSemua.b || cariB ? Bl.length : Math.min(10, Bl.length);
+  const tdMd = (r) => (semua ? `<td class="md">${esc(r[2])}</td>` : '');
+  const baris = A.slice(0, nA).map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r[1] || '-')}<span class="u">${esc(r[0])}</span></td>${tdMd(r)}<td class="n">${angka(r[3])}<span class="barin hide-m" style="width:${Math.round(r[3] / maxC * 50)}px"></span></td><td class="n hide-m">${angka(r[4])}</td><td>${esc(r[5] || '-')}</td></tr>`).join('');
+  const barisB = Bl.slice(0, nB).map((r) => `<tr><td>${esc(r[1] || '-')}<span class="u">${esc(r[0])}</span></td>${tdMd(r)}<td>${esc(r[3] || '-')}${r[4] !== '' ? ` <span class="pill">${r[4]} hari</span>` : ''}</td></tr>`).join('');
+  const thMd = semua ? '<th>MD</th>' : '';
+  const tombolEkspor = (id) => `<button type="button" class="btn alt" id="${id}">${diAplikasi ? 'Salin tabel' : 'Unduh Excel'}</button>`;
+  let rekapHtml = '';
+  if (semua && d.rekap && d.rekap.length) {
+    const tr = d.rekap.map((r) => `<tr class="klik" data-md="${esc(r[0])}"><td><b>${esc(r[0])}</b></td><td class="n">${angka(r[1])}</td><td class="n">${angka(r[2])}</td><td class="n">${persen(r[2], r[1])}</td><td class="n">${angka(r[3])}</td><td class="n hide-m">${angka(r[4])}</td><td class="n hide-m">${angka(r[3] + r[4])}</td><td class="n hide-m">${angka(r[5])}</td></tr>`).join('');
+    rekapHtml = `<div class="card"><div class="chead"><div><h3>Rekap per MD</h3><p class="note">${lbl} · klik nama MD untuk melihat detailnya</p></div>${tombolEkspor('monXr')}</div>`
+      + `<div class="scroll"><table class="t"><tr><th>MD</th><th class="n">Akun AHASS</th><th class="n">Sudah memakai</th><th class="n">%</th><th class="n">Pencarian AHASS</th><th class="n hide-m">Pencarian akun MD</th><th class="n hide-m">Total</th><th class="n hide-m">Tdk masuk AU</th></tr>${tr}</table></div></div>`;
+  }
+  $('#monBody').innerHTML =
+    '<div class="kpis">'
+    + kpi('Akun AHASS aktif', angka(k.akun), 'terdaftar & aktif', '#5b7088')
+    + kpi('AHASS sudah memakai', angka(k.pakai), persen(k.pakai, k.akun) + ' dari akun aktif', '#13239e')
+    + kpi('Pencarian akun AHASS', angka(k.cariAhass), lbl, '#13239e')
+    + kpi('Pencarian akun MD', angka(k.cariMd), lbl, '#c27c0e')
+    + kpi('Masuk AU', angka(k.masuk), persen(k.masuk, total) + ' dari total pencarian', '#11552f')
+    + kpi('Tidak Masuk AU', angka(k.tidak), persen(k.tidak, total) + ' dari total pencarian', '#a3333d')
+    + '</div><div class="card"><h3>Tren pencarian harian</h3><p class="note">Pencarian VIN oleh akun AHASS ' + esc(nmMd) + ', dipecah menurut waktu akses (WIB)</p>'
+    + '<div class="legend"><span><i style="background:#f2a600"></i>Pagi 04:00–10:59</span><span><i style="background:#00b894"></i>Siang 11:00–14:59</span><span><i style="background:#f47230"></i>Sore 15:00–17:59</span><span><i style="background:#257de0"></i>Malam 18:00–03:59</span></div>'
+    + '<div class="chartwrap" id="monChart"></div></div>' + rekapHtml + '<div class="grid2">'
+    + `<div class="card"><div class="chead"><div><h3>Pencarian per AHASS</h3><p class="note">Urut dari pencarian terbanyak · ${lbl}</p></div>${tombolEkspor('monXa')}</div>`
+    + `<div class="tools"><input id="monQa" placeholder="Cari username / nama AHASS${semua ? ' / MD' : ''}" value="${cari ? esc(cari) : ''}"></div>`
+    + (A.length ? `<div class="scroll"><table class="t"><tr><th>#</th><th>AHASS</th>${thMd}<th class="n">Pencarian</th><th class="n hide-m">Tdk masuk AU</th><th>Terakhir</th></tr>${baris}</table></div>` : '<p class="note">Tidak ada data.</p>')
+    + (A.length > nA ? `<a class="more" id="monMoreA">Tampilkan semua ${angka(A.length)} AHASS</a>` : '') + '</div>'
+    + `<div class="card"><div class="chead"><div><h3>AHASS belum memakai <span class="cnt">${angka(d.belum.length)}</span></h3><p class="note">Akun aktif yang belum pernah mencari VIN</p></div>${tombolEkspor('monXb')}</div>`
+    + `<div class="tools"><input id="monQb" placeholder="Cari" value="${cariB ? esc(cariB) : ''}"><button type="button" class="btn alt" id="monCopy">Salin daftar</button></div>`
+    + (Bl.length ? `<div class="scroll"><table class="t"><tr><th>AHASS</th>${thMd}<th>Aktif sejak</th></tr>${barisB}</table></div>` : '<p class="note">Semua akun AHASS sudah memakai. 👍</p>')
+    + (Bl.length > nB ? `<a class="more" id="monMoreB">Tampilkan semua ${angka(Bl.length)} AHASS</a>` : '') + '</div></div>';
+  const ch = $('#monChart'); ch.innerHTML = grafikHarian(d.harian, Math.max(ch.clientWidth, 300));
+  const pasang = (id, fn) => { const el = $(id); if (el) el.onclick = fn; };
+  pasang('#monMoreA', () => { monSemua.a = true; gambarMonitor(); });
+  pasang('#monMoreB', () => { monSemua.b = true; gambarMonitor(); });
+  ['#monQa', '#monQb'].forEach((id) => { $(id).oninput = () => { const pos = $(id).selectionStart; gambarMonitor(); const el = $(id); el.focus(); el.setSelectionRange(pos, pos); }; });
+  document.querySelectorAll('#monBody tr.klik').forEach((tr) => { tr.onclick = () => pilihMd(tr.getAttribute('data-md')); });
+  pasang('#monCopy', () => salinTeks(`AHASS ${nmMd} yang belum memakai VIN Checker (${Bl.length}):\n`
+    + Bl.map((r, i) => `${i + 1}. ${r[1] || '-'} (${r[0]})`).join('\n'), $('#monCopy')));
+  // ---- ekspor tabel (lengkap, mengikuti kotak cari) ----
+  const tgl = d.waktu.slice(6, 10) + '-' + d.waktu.slice(3, 5) + '-' + d.waktu.slice(0, 2);
+  const nmFile = (bag) => `Monitoring VIN Checker - ${semua ? 'Semua MD' : d.md} - ${bag} - ${tgl}`;
+  const info = `${nmMd} · ${lbl} · data per ${d.waktu} WIB`;
+  pasang('#monXa', () => ekspor(nmFile('Pencarian per AHASS'), 'Per AHASS', info,
+    ['No', 'Username', 'Nama AHASS', 'MD', 'Pencarian (' + lbl + ')', 'Tidak Masuk AU', 'Total sepanjang waktu', 'Pencarian terakhir'],
+    A.map((r, i) => [i + 1, r[0], r[1], r[2], r[3], r[4], r[6], r[5]]), $('#monXa')));
+  pasang('#monXb', () => ekspor(nmFile('AHASS belum memakai'), 'Belum memakai', `${nmMd} · data per ${d.waktu} WIB`,
+    ['No', 'Username', 'Nama AHASS', 'MD', 'Aktif sejak', 'Sudah berapa hari'],
+    Bl.map((r, i) => [i + 1, r[0], r[1], r[2], r[3], r[4]]), $('#monXb')));
+  pasang('#monXr', () => ekspor(nmFile('Rekap per MD'), 'Rekap per MD', info,
+    ['MD', 'Akun AHASS aktif', 'AHASS sudah memakai', '% memakai', 'Pencarian AHASS', 'Pencarian akun MD', 'Total pencarian', 'Tidak Masuk AU'],
+    d.rekap.map((r) => [r[0], r[1], r[2], r[1] ? Math.round(r[2] / r[1] * 1000) / 10 : 0, r[3], r[4], r[3] + r[4], r[5]]), $('#monXr')));
+}
+function ekspor(namaFile, namaSheet, info, header, rows, btn) {
+  if (diAplikasi) { // aplikasi Android belum bisa mengunduh file → salin sebagai tabel (tempel ke Excel / Google Sheets)
+    const sel = (v) => String(v == null ? '' : v).replace(/[\t\r\n]+/g, ' ');
+    return salinTeks([header].concat(rows).map((r) => r.map(sel).join('\t')).join('\n'), btn);
+  }
+  const blob = buatXlsx(namaSheet, info, header, rows);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = namaFile + '.xlsx';
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+/** Membuat file .xlsx sederhana (1 sheet) tanpa library tambahan. */
+function buatXlsx(namaSheet, info, header, rows) {
+  const xe = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+  const kol = (i) => { let s = ''; for (i++; i > 0; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + (i - 1) % 26) + s; return s; };
+  const sel = (v, r, c, st) => (typeof v === 'number' && isFinite(v)) ? `<c r="${kol(c)}${r}"${st ? ` s="${st}"` : ''}><v>${v}</v></c>`
+    : `<c r="${kol(c)}${r}" t="inlineStr"${st ? ` s="${st}"` : ''}><is><t xml:space="preserve">${xe(v == null ? '' : v)}</t></is></c>`;
+  const lebar = header.map((h, c) => Math.min(45, Math.max(String(h).length, ...rows.slice(0, 500).map((r) => String(r[c] == null ? '' : r[c]).length)) + 2));
+  let data = `<row r="1">${sel(info, 1, 0, 2)}</row><row r="3">${header.map((h, c) => sel(h, 3, c, 1)).join('')}</row>`;
+  rows.forEach((r, i) => { data += `<row r="${i + 4}">${r.map((v, c) => sel(v, i + 4, c)).join('')}</row>`; });
+  const sheet = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+    + '<sheetViews><sheetView workbookViewId="0"><pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'
+    + `<cols>${lebar.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${data}</sheetData>`
+    + `<autoFilter ref="A3:${kol(header.length - 1)}${Math.max(3, rows.length + 3)}"/></worksheet>`;
+  const files = {
+    '[Content_Types].xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
+    '_rels/.rels': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+    'xl/workbook.xml': `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${xe(namaSheet.slice(0, 31))}" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">'${xe(namaSheet.slice(0, 31))}'!$A$3:$${kol(header.length - 1)}$${Math.max(3, rows.length + 3)}</definedName></definedNames></workbook>`,
+    'xl/_rels/workbook.xml.rels': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>',
+    'xl/styles.xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="3"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><i/><sz val="10"/><color rgb="FF5F5F5F"/><name val="Arial"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF263445"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>',
+    'xl/worksheets/sheet1.xml': sheet,
+  };
+  // ---- ZIP (tanpa kompresi) ----
+  const enc = new TextEncoder(), crcT = [];
+  for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; crcT[n] = c >>> 0; }
+  const crc32 = (b) => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = crcT[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  const u16 = (v) => [v & 255, (v >>> 8) & 255], u32 = (v) => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+  const bagian = [], pusat = []; let ofs = 0;
+  Object.keys(files).forEach((nama) => {
+    const nb = enc.encode(nama), db = enc.encode(files[nama]), crc = crc32(db);
+    const lh = new Uint8Array([...u32(0x04034b50), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(db.length), ...u32(db.length), ...u16(nb.length), ...u16(0)]);
+    bagian.push(lh, nb, db);
+    pusat.push(new Uint8Array([...u32(0x02014b50), ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(db.length), ...u32(db.length), ...u16(nb.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(ofs)]), nb);
+    ofs += lh.length + nb.length + db.length;
+  });
+  const pjg = pusat.reduce((s, b) => s + b.length, 0);
+  const akhir = new Uint8Array([...u32(0x06054b50), ...u16(0), ...u16(0), ...u16(Object.keys(files).length), ...u16(Object.keys(files).length), ...u32(pjg), ...u32(ofs), ...u16(0)]);
+  return new Blob([...bagian, ...pusat, akhir], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+function salinTeks(teks, btn) {
+  const ok = () => { const t = btn.textContent; btn.textContent = 'Tersalin ✓'; setTimeout(() => { btn.textContent = t; }, 1500); };
+  const cadangan = () => { const ta = document.createElement('textarea'); ta.value = teks; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) {} ta.remove(); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(teks).then(ok, cadangan); else cadangan();
+}
+let monResize = null;
+window.addEventListener('resize', () => { clearTimeout(monResize); monResize = setTimeout(() => { if (!$('#monView').hidden && monData) { const ch = $('#monChart'); if (ch) ch.innerHTML = grafikHarian(monData.harian, Math.max(ch.clientWidth, 300)); } }, 200); });
 if (token && profile.expiresAt > Date.now()) showApp(); else { saveSession(null); showLogin(); }
 </script></body></html>
