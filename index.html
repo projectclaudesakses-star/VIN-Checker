@@ -320,7 +320,9 @@ $('#searchForm').onsubmit = (e) => {
 // ====== Monitoring (akun md_ = MD sendiri · akun AHM = semua MD) ======
 let monPeriode = '30', monMdPilih = '', monData = null, monSemua = { a: false, b: false };
 const diAplikasi = /; wv\)/.test(navigator.userAgent);
+const bisaSimpanFile = () => !!(window.AndroidFile && typeof window.AndroidFile.simpan === 'function'); // aplikasi Android versi baru
 const angka = (n) => Number(n || 0).toLocaleString('id-ID');
+const desimal = (v) => Number(v || 0).toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const persen = (a, b) => (b ? (a / b * 100).toFixed(1).replace('.', ',') : '0') + '%';
 function cekAksesMonitor() {
   if (!profile.calon || !token) return;
@@ -380,42 +382,43 @@ function grafikHarian(rows, w) {
   return `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" role="img" aria-label="Tren pencarian harian">${g}</svg>`;
 }
 function gambarMonitor() {
-  const d = monData; if (!d) return; const k = d.kpi, total = k.masuk + k.tidak, semua = !d.md;
+  const d = monData; if (!d) return; const k = d.kpi, semua = !d.md;
   const lbl = { 7: '7 hari terakhir', 30: '30 hari terakhir', all: 'sejak awal' }[d.periode];
   const nmMd = semua ? 'Semua MD' : 'MD ' + d.md;
   $('#monTitle').textContent = 'Monitoring Penggunaan · ' + nmMd;
   $('#monSub').textContent = (semua ? 'Semua akun AHASS dan akun MD' : `Hanya akun AHASS milik MD ${d.md} dan akun MD-nya`) + ` · diperbarui ${d.waktu} WIB`;
-  const kpi = (judul, v, sub, c) => `<div class="kpi" style="--c:${c}"><div class="k">${judul}</div><div class="v">${v}</div><div class="s">${sub}</div></div>`;
+  const WM = '#a3333d', WN = '#1c2b5a', WG = '#5f6670'; // AHASS merah · MD biru dongker · total abu-abu
+  const kpi = (judul, v, sub, c) => `<div class="kpi" style="--c:${c}"><div class="k">${judul}</div><div class="v" style="color:${c}">${v}</div><div class="s">${sub}</div></div>`;
   const cari = ($('#monQa') || {}).value || '', cariB = ($('#monQb') || {}).value || '';
   const cocok = (r, q) => !q || (r[0] + ' ' + r[1] + ' ' + r[2]).toLowerCase().indexOf(q.toLowerCase()) >= 0;
   const A = d.ahass.filter((r) => cocok(r, cari)), Bl = d.belum.filter((r) => cocok(r, cariB));
   const maxC = Math.max(1, ...d.ahass.map((r) => r[3]));
   const nA = monSemua.a || cari ? A.length : Math.min(10, A.length), nB = monSemua.b || cariB ? Bl.length : Math.min(10, Bl.length);
   const tdMd = (r) => (semua ? `<td class="md">${esc(r[2])}</td>` : '');
-  const baris = A.slice(0, nA).map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r[1] || '-')}<span class="u">${esc(r[0])}</span></td>${tdMd(r)}<td class="n">${angka(r[3])}<span class="barin hide-m" style="width:${Math.round(r[3] / maxC * 50)}px"></span></td><td class="n hide-m">${angka(r[4])}</td><td>${esc(r[5] || '-')}</td></tr>`).join('');
+  const baris = A.slice(0, nA).map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r[1] || '-')}<span class="u">${esc(r[0])}</span></td>${tdMd(r)}<td class="n">${angka(r[3])}<span class="barin hide-m" style="width:${Math.round(r[3] / maxC * 50)}px"></span></td><td class="n">${desimal(r[4])}</td><td>${esc(r[5] || '-')}</td></tr>`).join('');
   const barisB = Bl.slice(0, nB).map((r) => `<tr><td>${esc(r[1] || '-')}<span class="u">${esc(r[0])}</span></td>${tdMd(r)}<td>${esc(r[3] || '-')}${r[4] !== '' ? ` <span class="pill">${r[4]} hari</span>` : ''}</td></tr>`).join('');
   const thMd = semua ? '<th>MD</th>' : '';
-  const tombolEkspor = (id) => `<button type="button" class="btn alt" id="${id}">${diAplikasi ? 'Salin tabel' : 'Unduh Excel'}</button>`;
+  const tombolEkspor = (id) => `<button type="button" class="btn alt" id="${id}">${diAplikasi && !bisaSimpanFile() ? 'Salin tabel' : 'Unduh Excel'}</button>`;
   let rekapHtml = '';
   if (semua && d.rekap && d.rekap.length) {
-    const tr = d.rekap.map((r) => `<tr class="klik" data-md="${esc(r[0])}"><td><b>${esc(r[0])}</b></td><td class="n">${angka(r[1])}</td><td class="n">${angka(r[2])}</td><td class="n">${persen(r[2], r[1])}</td><td class="n">${angka(r[3])}</td><td class="n hide-m">${angka(r[4])}</td><td class="n hide-m">${angka(r[3] + r[4])}</td><td class="n hide-m">${angka(r[5])}</td></tr>`).join('');
+    const tr = d.rekap.map((r) => `<tr class="klik" data-md="${esc(r[0])}"><td><b>${esc(r[0])}</b></td><td class="n">${angka(r[1])}</td><td class="n">${angka(r[2])}</td><td class="n">${persen(r[2], r[1])}</td><td class="n hide-m">${angka(r[3])}</td><td class="n">${angka(r[4])}</td><td class="n hide-m">${angka(r[5])}</td><td class="n hide-m">${angka(r[4] + r[5])}</td></tr>`).join('');
     rekapHtml = `<div class="card"><div class="chead"><div><h3>Rekap per MD</h3><p class="note">${lbl} · klik nama MD untuk melihat detailnya</p></div>${tombolEkspor('monXr')}</div>`
-      + `<div class="scroll"><table class="t"><tr><th>MD</th><th class="n">Akun AHASS</th><th class="n">Sudah memakai</th><th class="n">%</th><th class="n">Pencarian AHASS</th><th class="n hide-m">Pencarian akun MD</th><th class="n hide-m">Total</th><th class="n hide-m">Tdk masuk AU</th></tr>${tr}</table></div></div>`;
+      + `<div class="scroll"><table class="t"><tr><th>MD</th><th class="n">Akun AHASS</th><th class="n">Sudah memakai</th><th class="n">%</th><th class="n hide-m">Belum memakai</th><th class="n">Pencarian AHASS</th><th class="n hide-m">Pencarian akun MD</th><th class="n hide-m">Total</th></tr>${tr}</table></div></div>`;
   }
   $('#monBody').innerHTML =
     '<div class="kpis">'
-    + kpi('Akun AHASS aktif', angka(k.akun), 'terdaftar & aktif', '#5b7088')
-    + kpi('AHASS sudah memakai', angka(k.pakai), persen(k.pakai, k.akun) + ' dari akun aktif', '#13239e')
-    + kpi('Pencarian akun AHASS', angka(k.cariAhass), lbl, '#13239e')
-    + kpi('Pencarian akun MD', angka(k.cariMd), lbl, '#c27c0e')
-    + kpi('Masuk AU', angka(k.masuk), persen(k.masuk, total) + ' dari total pencarian', '#11552f')
-    + kpi('Tidak Masuk AU', angka(k.tidak), persen(k.tidak, total) + ' dari total pencarian', '#a3333d')
+    + kpi('Akun AHASS aktif', angka(k.akun), 'terdaftar & aktif', WM)
+    + kpi('AHASS sudah memakai', angka(k.pakai), persen(k.pakai, k.akun) + ' dari akun aktif', WM)
+    + kpi('AHASS belum memakai', angka(k.akun - k.pakai), persen(k.akun - k.pakai, k.akun) + ' dari akun aktif', WM)
+    + kpi('Pencarian akun AHASS', angka(k.cariAhass), lbl, WM)
+    + kpi('Pencarian akun MD', angka(k.cariMd), lbl, WN)
+    + kpi('Total Pencarian (AHASS + MD)', angka(k.cariAhass + k.cariMd), lbl, WG)
     + '</div><div class="card"><h3>Tren pencarian harian</h3><p class="note">Pencarian VIN oleh akun AHASS ' + esc(nmMd) + ', dipecah menurut waktu akses (WIB)</p>'
     + '<div class="legend"><span><i style="background:#f2a600"></i>Pagi 04:00–10:59</span><span><i style="background:#00b894"></i>Siang 11:00–14:59</span><span><i style="background:#f47230"></i>Sore 15:00–17:59</span><span><i style="background:#257de0"></i>Malam 18:00–03:59</span></div>'
     + '<div class="chartwrap" id="monChart"></div></div>' + rekapHtml + '<div class="grid2">'
-    + `<div class="card"><div class="chead"><div><h3>Pencarian per AHASS</h3><p class="note">Urut dari pencarian terbanyak · ${lbl}</p></div>${tombolEkspor('monXa')}</div>`
+    + `<div class="card"><div class="chead"><div><h3>Pencarian per AHASS</h3><p class="note">Urut dari pencarian terbanyak · ${lbl} · Avg / hari = pencarian ÷ hari aktif dalam periode</p></div>${tombolEkspor('monXa')}</div>`
     + `<div class="tools"><input id="monQa" placeholder="Cari username / nama AHASS${semua ? ' / MD' : ''}" value="${cari ? esc(cari) : ''}"></div>`
-    + (A.length ? `<div class="scroll"><table class="t"><tr><th>#</th><th>AHASS</th>${thMd}<th class="n">Pencarian</th><th class="n hide-m">Tdk masuk AU</th><th>Terakhir</th></tr>${baris}</table></div>` : '<p class="note">Tidak ada data.</p>')
+    + (A.length ? `<div class="scroll"><table class="t"><tr><th>#</th><th>AHASS</th>${thMd}<th class="n">Pencarian</th><th class="n">Avg / hari</th><th>Terakhir</th></tr>${baris}</table></div>` : '<p class="note">Tidak ada data.</p>')
     + (A.length > nA ? `<a class="more" id="monMoreA">Tampilkan semua ${angka(A.length)} AHASS</a>` : '') + '</div>'
     + `<div class="card"><div class="chead"><div><h3>AHASS belum memakai <span class="cnt">${angka(d.belum.length)}</span></h3><p class="note">Akun aktif yang belum pernah mencari VIN</p></div>${tombolEkspor('monXb')}</div>`
     + `<div class="tools"><input id="monQb" placeholder="Cari" value="${cariB ? esc(cariB) : ''}"><button type="button" class="btn alt" id="monCopy">Salin daftar</button></div>`
@@ -434,17 +437,24 @@ function gambarMonitor() {
   const nmFile = (bag) => `Monitoring VIN Checker - ${semua ? 'Semua MD' : d.md} - ${bag} - ${tgl}`;
   const info = `${nmMd} · ${lbl} · data per ${d.waktu} WIB`;
   pasang('#monXa', () => ekspor(nmFile('Pencarian per AHASS'), 'Per AHASS', info,
-    ['No', 'Username', 'Nama AHASS', 'MD', 'Pencarian (' + lbl + ')', 'Tidak Masuk AU', 'Total sepanjang waktu', 'Pencarian terakhir'],
+    ['No', 'Username', 'Nama AHASS', 'MD', 'Pencarian (' + lbl + ')', 'Avg pencarian / hari', 'Total sepanjang waktu', 'Pencarian terakhir'],
     A.map((r, i) => [i + 1, r[0], r[1], r[2], r[3], r[4], r[6], r[5]]), $('#monXa')));
   pasang('#monXb', () => ekspor(nmFile('AHASS belum memakai'), 'Belum memakai', `${nmMd} · data per ${d.waktu} WIB`,
     ['No', 'Username', 'Nama AHASS', 'MD', 'Aktif sejak', 'Sudah berapa hari'],
     Bl.map((r, i) => [i + 1, r[0], r[1], r[2], r[3], r[4]]), $('#monXb')));
   pasang('#monXr', () => ekspor(nmFile('Rekap per MD'), 'Rekap per MD', info,
-    ['MD', 'Akun AHASS aktif', 'AHASS sudah memakai', '% memakai', 'Pencarian AHASS', 'Pencarian akun MD', 'Total pencarian', 'Tidak Masuk AU'],
-    d.rekap.map((r) => [r[0], r[1], r[2], r[1] ? Math.round(r[2] / r[1] * 1000) / 10 : 0, r[3], r[4], r[3] + r[4], r[5]]), $('#monXr')));
+    ['MD', 'Akun AHASS aktif', 'AHASS sudah memakai', '% memakai', 'AHASS belum memakai', 'Pencarian AHASS', 'Pencarian akun MD', 'Total pencarian'],
+    d.rekap.map((r) => [r[0], r[1], r[2], r[1] ? Math.round(r[2] / r[1] * 1000) / 10 : 0, r[3], r[4], r[5], r[4] + r[5]]), $('#monXr')));
 }
 function ekspor(namaFile, namaSheet, info, header, rows, btn) {
-  if (diAplikasi) { // aplikasi Android belum bisa mengunduh file → salin sebagai tabel (tempel ke Excel / Google Sheets)
+  const mime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+  if (bisaSimpanFile()) { // aplikasi Android versi baru: file disimpan ke folder Download/VIN Checker
+    const fr = new FileReader();
+    fr.onload = () => { try { window.AndroidFile.simpan(String(fr.result).split(',')[1], namaFile + '.xlsx', mime); } catch (e) {} };
+    fr.readAsDataURL(buatXlsx(namaSheet, info, header, rows));
+    return;
+  }
+  if (diAplikasi) { // aplikasi Android versi lama belum bisa mengunduh file → salin sebagai tabel (tempel ke Excel / Google Sheets)
     const sel = (v) => String(v == null ? '' : v).replace(/[\t\r\n]+/g, ' ');
     return salinTeks([header].concat(rows).map((r) => r.map(sel).join('\t')).join('\n'), btn);
   }
